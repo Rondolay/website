@@ -1,0 +1,134 @@
+---
+import Singer from '../assets/singer.svg';
+import PickToy from '../components/PickToy.astro';
+import Rules from '../components/Rules.astro';
+import Song from '../components/Song.astro';
+import { posts } from '../data/posts';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Rondolay: games you can teach a friend in one sentence">
+  <Song />
+  <PickToy />
+  <Rules />
+  <section class="new">
+    <h2>What is new</h2>
+    <div class="tiles">
+      <article class="dim">
+        <img class="world" src="/img/stage-mossa.webp" alt="" loading="lazy" />
+        <img class="who" src="/img/mossa.webp" alt="Mossa, a felt mushroom, in a felt forest at night" loading="lazy" />
+        <h3>{posts[0].title}</h3>
+        <p>{posts[0].text}</p>
+      </article>
+      <article class="dim">
+        <img class="world" src="/img/splash.webp" alt="" loading="lazy" />
+        <h3>{posts[1].title}</h3>
+        <p>{posts[1].text}</p>
+      </article>
+      <article class="next">
+        <Singer aria-hidden="true" />
+        <h3>The next game is not one sentence yet.</h3>
+        <p>When it is, you will read that sentence here.</p>
+      </article>
+    </div>
+    <a class="big" href="/news/">
+      All news
+    </a>
+  </section>
+</Layout>
+
+<style>
+  /* what is new: three tiles, three pictures */
+  .new {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+    justify-items: start;
+  }
+  .tiles {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    grid-template-rows: repeat(2, minmax(300px, 38svh));
+    gap: 16px;
+  }
+  .tiles article {
+    position: relative;
+    overflow: hidden;
+    background: var(--night);
+    display: grid;
+    align-content: end;
+    gap: 10px;
+    padding: clamp(22px, 2.6vw, 40px);
+  }
+  .tiles article:first-child {
+    grid-row: span 2;
+  }
+  .tiles img,
+  .tiles :global(svg) {
+    position: absolute;
+  }
+  .tiles .world {
+    inset: 0;
+  }
+  .tiles h3,
+  .tiles p {
+    position: relative;
+    max-width: 22em;
+  }
+  .tiles .who {
+    left: 56%;
+    bottom: 22%;
+    height: 68%;
+  }
+  .tiles .dim::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(#0000 30%, #1a060ce6 80%);
+  }
+  .tiles .dim :is(h3, p) {
+    z-index: 2;
+  }
+  .tiles .next {
+    background: var(--ink);
+    color: var(--burgundy);
+  }
+  .tiles .next :is(h3, p) {
+    max-width: min(56%, 15em);
+  }
+  .next :global(svg) {
+    right: 0;
+    bottom: 0;
+    height: 62%;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tiles .who {
+        animation: up linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+      @keyframes up {
+        from {
+          transform: translateY(-46%) rotate(-16deg);
+        }
+      }
+    }
+  }
+  @media (max-width: 860px) {
+    .tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tiles {
+      grid-template-rows: none;
+    }
+    .tiles article {
+      min-height: 300px;
+    }
+    .tiles article:first-child {
+      min-height: 480px;
+      grid-row: auto;
+    }
+  }
+</style>

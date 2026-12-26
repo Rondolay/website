@@ -1,0 +1,415 @@
+:root {
+  color-scheme: dark;
+  --burgundy: #9e1235;
+  --night: #23080f;
+  --ink: #fff1ee;
+  --soft: #ecc4c9;
+  --deep: #6a0c26;
+  --game: #17193f;
+  --pad: clamp(20px, 5vw, 80px);
+  --h: 72px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--burgundy);
+  color: var(--ink);
+  font: 500 18px/1.5 var(--font-sans);
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+svg,
+video {
+  display: block;
+}
+h1,
+h2 {
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(44px, 6vw, 104px);
+}
+h2 {
+  font-size: clamp(38px, 5.6vw, 92px);
+}
+h3 {
+  font-size: clamp(24px, 2.5vw, 38px);
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+p {
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+.big {
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.4;
+  font-weight: 600;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 5px;
+}
+/* a button ends in the open beak. It opens wider under the pointer and shuts when pressed */
+.b {
+  appearance: none;
+  border: 0;
+  background: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-height: 66px;
+  padding: 0 58px 0 32px;
+  font: 900 22px/1 var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--burgundy);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 0 var(--deep));
+  transition:
+    translate 0.12s,
+    filter 0.12s;
+}
+.b::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 71%, 100% 100%, 0 100%);
+  transition: clip-path 0.3s var(--ease);
+}
+.b:hover::before {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 34px) 71%, 100% 100%, 0 100%);
+}
+.b:active {
+  translate: 0 6px;
+  filter: drop-shadow(0 2px 0 var(--deep));
+}
+.b:active::before {
+  clip-path: polygon(0 0, 100% 0, 100% 71%, 100% 100%, 0 100%);
+  transition-duration: 0.08s;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 9;
+  background: var(--ink);
+  color: var(--burgundy);
+  padding: 12px;
+}
+main,
+footer {
+  position: relative;
+}
+/* the menu: at the top of a page only logo and links; as soon as the page moves, two blocks drop into the corners and the page runs free between them */
+#top {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 8px;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: var(--h);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+header > * {
+  pointer-events: auto;
+}
+.home {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 var(--pad);
+}
+.home svg {
+  transition:
+    transform 0.45s var(--ease),
+    opacity 0.25s;
+}
+.home > :first-child {
+  height: 38px;
+  width: auto;
+}
+.tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--h);
+  height: var(--h);
+  background: var(--ink);
+  transform: translateY(-101%);
+}
+nav {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 36px);
+}
+nav a {
+  text-decoration: none;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+header nav {
+  position: relative;
+  padding: 0 var(--pad) 0 clamp(18px, 2.4vw, 36px);
+  transition: color 0.3s;
+}
+header nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateY(-101%);
+  transition: transform 0.45s var(--ease);
+}
+header nav a {
+  position: relative;
+  min-height: var(--h);
+}
+header nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--h) / 2 - 23px);
+  height: 7px;
+  background: currentColor;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  transform: scaleX(0);
+  transform-origin: 100% 0;
+  transition: transform 0.35s var(--ease);
+}
+header nav a:is(:focus-visible, [aria-current])::after {
+  transform: none;
+  transform-origin: 0 0;
+}
+@media (hover: hover) {
+  header nav a:hover::after {
+    transform: none;
+    transform-origin: 0 0;
+  }
+}
+header a:focus-visible {
+  outline-offset: -4px;
+}
+.moved header nav {
+  color: var(--burgundy);
+}
+.moved header nav::before,
+.moved .tile {
+  transform: none;
+}
+.moved .home {
+  width: var(--h);
+  padding: 0;
+}
+.moved .home > :first-child {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+.moved header a:focus-visible {
+  outline-color: var(--burgundy);
+}
+@media (min-width: 601px) {
+  body.front header nav {
+    color: var(--burgundy);
+  }
+  body.front header nav::before {
+    transform: none;
+  }
+}
+footer nav a:is(:hover, [aria-current]) {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+/* a film of the game with its name, a label and a button to stop it */
+.gt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11%;
+  text-align: center;
+  font: 400 clamp(62px, min(15.5vw, 29svh), 260px)/1 var(--font-game);
+  letter-spacing: 0.01em;
+  color: #fff3dc;
+  -webkit-text-stroke: 0.12em var(--game);
+  paint-order: stroke fill;
+  text-shadow: 0 0.09em 0 var(--game);
+  rotate: -3deg;
+  pointer-events: none;
+}
+.say {
+  position: absolute;
+  left: 0;
+  bottom: clamp(28px, 7svh, 72px);
+  background: var(--burgundy);
+  padding: clamp(22px, 3vw, 44px) clamp(60px, 7vw, 120px) clamp(30px, 3.4vw, 52px) var(--pad);
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  max-width: min(92vw, 900px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - clamp(30px, 4vw, 60px)) 71%, 100% 100%, 0 100%);
+}
+.say p {
+  white-space: nowrap;
+  font-weight: 900;
+  font-size: clamp(28px, 3.9vw, 62px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.hold {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  background: var(--night);
+  color: var(--ink);
+  font: 750 16px var(--font-sans);
+  cursor: pointer;
+}
+/* a toy in its world */
+.world {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.who {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 36.4%;
+  height: 43%;
+  width: auto;
+  translate: -50% 0;
+}
+section {
+  padding: clamp(80px, 10vw, 160px) var(--pad);
+}
+.stack {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+}
+.deep {
+  background: var(--night);
+}
+footer {
+  padding: clamp(56px, 7vw, 96px) var(--pad) 40px;
+  display: grid;
+  gap: 56px;
+}
+footer > svg {
+  width: 100%;
+  height: auto;
+}
+footer div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+  justify-content: space-between;
+  align-items: center;
+}
+footer nav {
+  flex-wrap: wrap;
+}
+@media (max-width: 860px) {
+  :root {
+    --h: 64px;
+  }
+  .home > :first-child {
+    height: 30px;
+  }
+  header nav a {
+    font-size: 16px;
+  }
+  .gt {
+    top: 15%;
+    font-size: min(17.2vw, 170px);
+  }
+  .say {
+    max-width: 94vw;
+  }
+  .say p {
+    font-size: clamp(27px, 6.6vw, 54px);
+  }
+}
+/* one closed bar on phones. It has a colour of its own, because Safari paints the area around the clock with it */
+@media (max-width: 600px) {
+  header {
+    background: var(--burgundy);
+    transition: background 0.3s;
+  }
+  .moved header {
+    background: var(--ink);
+  }
+  header nav {
+    padding-left: 0;
+  }
+  header nav::before {
+    content: none;
+  }
+}
+@media (max-width: 350px) {
+  header nav {
+    gap: 10px;
+  }
+  header nav a {
+    font-size: 14px;
+  }
+  .home > :first-child {
+    height: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

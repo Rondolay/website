@@ -1,0 +1,93 @@
+---
+// The rules of Blastwick, all true. The words in [ ] stay when the others have fallen off.
+const rules =
+  'Pick one of six toys, each with a skill of its own. Throw bombs. Every hit burns a bit off a fuse, and the shorter the fuse, the farther the next hit sends its owner. [Knock] somebody off and [your] own fuse is new again. When [friends] fall [off], they lose one of [the] three hearts they started with. After one minute, the most hearts win the [workbench.]';
+const words = rules.split(' ').flatMap((word) => {
+  const [, kept, rest] = word.match(/^\[(.+)\](.*)$/) ?? [];
+  if (!kept) return [{ text: word, keep: false, space: true }];
+  return [{ text: kept, keep: true, space: !rest }, ...(rest ? [{ text: rest, keep: false, space: true }] : [])];
+});
+const left = words
+  .filter((w) => w.keep)
+  .map((w) => w.text)
+  .join(' ');
+if (left !== 'Knock your friends off the workbench.') throw Error(`The rules must leave the sentence of the game, not "${left}"`);
+// every falling word gets its own moment and its own turn, mixed but the same in every build
+const order = words.flatMap((w, i) => (w.keep ? [] : [i])).sort((a, b) => ((a * 37) % 101) - ((b * 37) % 101));
+const fall = (i: number) => `--i:${(order.indexOf(i) / order.length).toFixed(3)};--r:${((i * 53) % 97) - 48}deg`;
+---
+
+<section class="cut">
+  <div class="words">
+    <h2>We cut until one sentence explains the game.</h2>
+    <p>
+      {words.map((w, i) => (
+        <>
+          {w.keep ? <b>{w.text}</b> : <span style={fall(i)}>{w.text}</span>}
+          {w.space && ' '}
+        </>
+      ))}
+    </p>
+  </div>
+</section>
+
+<style>
+  /* the rules fall off the page until the sentence is left */
+  .words {
+    display: grid;
+    gap: clamp(24px, 4svh, 48px);
+    align-content: center;
+  }
+  .words > p {
+    max-width: none;
+    font-size: clamp(27px, min(4.5vw, 6.5svh), 78px);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    text-wrap: wrap;
+  }
+  .words h2 {
+    font-size: clamp(20px, 1.8vw, 26px);
+    letter-spacing: -0.01em;
+    color: var(--soft);
+    font-weight: 700;
+  }
+  .words span {
+    color: var(--soft);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cut {
+        height: 330svh;
+        padding-block: 0;
+        view-timeline: --cut;
+      }
+      .cut .words {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        padding-top: var(--h);
+        margin-inline: calc(-1 * var(--pad));
+        padding-inline: var(--pad);
+        overflow: clip;
+      }
+      .cut p span {
+        color: inherit;
+        display: inline-block;
+        animation: fall ease-in both;
+        animation-timeline: --cut;
+        animation-range: contain calc(10% + var(--i) * 56%) contain calc(24% + var(--i) * 56%);
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(115svh) rotate(var(--r));
+        }
+      }
+    }
+  }
+  @media (max-width: 860px) {
+    .words > p {
+      font-size: min(8.2vw, 3.75svh, 54px);
+    }
+  }
+</style>

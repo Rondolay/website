@@ -1,0 +1,249 @@
+---
+import { toys } from '../data/toys';
+const first = 'volta';
+---
+
+<section class="pick">
+  <h2>Pick your toy.</h2>
+  {toys.map((toy) => (
+    <article id={`toy-${toy.id}`} style={`--c:${toy.color}`} hidden={toy.id !== first}>
+      <div class="set">
+        <img class="world" src={`/img/stage-${toy.id}.webp`} alt="" />
+        <img class="who" src={`/img/${toy.id}.webp`} alt={`${toy.name}, ${toy.looks}`} />
+      </div>
+      <div class="tells">
+        <h3>{toy.name}</h3>
+        <p>{toy.kind}</p>
+        <dl>
+          {toy.skills.map(([name, text]) => (
+            <>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+    </article>
+  ))}
+  <fieldset class="faces">
+    <legend>Toys of Blastwick</legend>
+    {toys.map((toy) => (
+      <label style={`--c:${toy.color}`}>
+        <input type="radio" name="toy" value={toy.id} checked={toy.id === first} />
+        <span style={`background-image:url(/img/${toy.id}.webp)`}></span>
+        <b>{toy.name}</b>
+      </label>
+    ))}
+  </fieldset>
+</section>
+
+<script>
+  // the world of the new toy opens out of a note, and the toy drops in
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const title = document.querySelector('.pick>h2')!,
+    faces = document.querySelector('.faces')!;
+  let now = document.querySelector<HTMLElement>('.pick article:not([hidden])')!;
+  for (const input of faces.querySelectorAll('input'))
+    input.onchange = () => {
+      const old = now;
+      now = document.getElementById('toy-' + input.value)!;
+      if (now === old) return;
+      title.before(old);
+      faces.before(now); // the new one lies on top
+      now.hidden = false;
+      if (calm) {
+        old.hidden = true;
+        return;
+      }
+      now.animate(
+        { clipPath: ['polygon(52% 58%,68% 26%,68% 74%)', 'polygon(-160% 66%,110% -250%,110% 230%)'] },
+        { duration: 620, easing: 'cubic-bezier(.5,0,.2,1)' },
+      ).onfinish = () => {
+        if (old !== now) old.hidden = true;
+      };
+      now.querySelector('.who')!.animate(
+        [
+          { transform: 'translateY(-85%) rotate(-24deg)', easing: 'cubic-bezier(.5,0,.9,.6)' },
+          { transform: 'scale(1.12,.86)', transformOrigin: '50% 100%', offset: 0.62 },
+          { transform: 'scale(.95,1.06)', transformOrigin: '50% 100%', offset: 0.8 },
+          { transform: 'none', transformOrigin: '50% 100%' },
+        ],
+        { duration: 760 },
+      );
+    };
+</script>
+
+<style>
+  /* pick a toy: the world behind it changes with it */
+  .pick {
+    position: relative;
+    height: 100svh;
+    min-height: 680px;
+    max-height: 1200px;
+    overflow: clip;
+    padding: 0;
+    background: var(--night);
+  }
+  .pick > h2 {
+    position: absolute;
+    z-index: 2;
+    left: var(--pad);
+    top: calc(var(--h) + 2.5svh);
+    pointer-events: none;
+  }
+  .pick article {
+    position: absolute;
+    inset: 0;
+  } /* the stage and the toy share one box, so that the toy always stands on its platform */
+  .set {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    width: max(100vw, 108.9svh, 740px);
+    aspect-ratio: 1500/1378;
+    translate: -50% -34%;
+  }
+  .set::after {
+    content: '';
+    position: absolute;
+    left: 40%;
+    width: 20%;
+    top: 61%;
+    height: 4%;
+    background: radial-gradient(closest-side, #000b, #0000);
+  }
+  .tells {
+    position: absolute;
+    z-index: 2;
+    left: var(--pad);
+    bottom: clamp(150px, 22svh, 220px);
+    display: grid;
+    gap: 4px;
+    text-shadow: 0 2px 14px #000a;
+  }
+  .pick h3 {
+    font: 400 clamp(72px, min(10.6vw, 20svh), 180px)/0.9 var(--font-game);
+    letter-spacing: 0;
+    color: #fff3dc;
+    -webkit-text-stroke: 0.1em var(--c);
+    paint-order: stroke fill;
+    text-shadow: none;
+  }
+  .pick article p {
+    font-weight: 800;
+    font-size: clamp(20px, 2vw, 28px);
+  }
+  .pick dl {
+    display: grid;
+    gap: 2px;
+    margin-top: 12px;
+    max-width: 380px;
+    line-height: 1.35;
+  }
+  .pick dt {
+    font-weight: 850;
+    margin-top: 8px;
+  }
+  .pick dd {
+    color: #fffd;
+  }
+  .faces {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    height: clamp(84px, 13svh, 130px);
+  }
+  .faces legend {
+    position: absolute;
+    left: -999px;
+  }
+  .faces label {
+    position: relative;
+    overflow: hidden;
+    background: var(--c);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition:
+      margin 0.3s var(--ease),
+      box-shadow 0.3s;
+  }
+  .faces input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .faces span {
+    align-self: end;
+    flex: none;
+    width: clamp(56px, 8vw, 118px);
+    height: 92%;
+    background: 50% 0/100% auto no-repeat;
+  }
+  .faces b {
+    font: 400 clamp(18px, 1.9vw, 28px)/1 var(--font-game);
+    color: #fff;
+  }
+  .faces label:has(:checked) {
+    margin-top: -16px;
+    box-shadow: 0 -7px 0 var(--ink);
+  }
+  .faces label:hover:not(:has(:checked)) {
+    margin-top: -8px;
+  }
+  .faces label:has(:focus-visible) {
+    outline: 4px solid var(--ink);
+    outline-offset: -6px;
+  }
+  @media (max-width: 860px) {
+    .tells {
+      bottom: 112px;
+      right: var(--pad);
+    }
+    .pick h3 {
+      font-size: clamp(64px, 17vw, 130px);
+    }
+    .pick dl {
+      max-width: none;
+      font-size: 15.5px;
+      margin-top: 2px;
+    }
+    .pick dt {
+      display: inline;
+      margin: 0 0.4em 0 0;
+    }
+    .pick dd {
+      display: inline;
+    }
+    .pick dd::after {
+      content: '\A';
+      white-space: pre;
+    }
+    .pick dl {
+      display: block;
+    }
+    .set {
+      top: 30%;
+      width: max(100vw, 118svh, 740px);
+    }
+    .faces b {
+      display: none;
+    }
+    .faces {
+      height: 84px;
+    }
+  }
+</style>

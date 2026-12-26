@@ -1,0 +1,208 @@
+---
+import Logo from '../assets/logo.svg';
+import { toys } from '../data/toys';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Blastwick, a game by Rondolay"
+  description="Wind-up toys toss bombs and knock each other off the table. Blastwick is in the workshop, for iPhone and Android."
+>
+  <div class="open-up" data-film>
+    <video
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster="/img/match.webp"
+      src="/img/match.mp4"
+      aria-label="A real Blastwick match: toys toss bombs on a workbench, in a bathtub, between trains, in a factory and on a bookshelf"
+    ></video>
+    <button class="hold">Pause</button>
+    <h1 class="gt">BLASTWICK</h1>
+    <div class="say">
+      <p>
+        Wind-up toys toss bombs
+        <br />
+        and knock each other
+        <br />
+        off the table.
+      </p>
+      <span class="sign">
+        a <Logo role="img" aria-label="Rondolay" /> game
+      </span>
+    </div>
+  </div>
+  <section class="play">
+    <h2>Three ways to play</h2>
+    <div class="modes">
+      <article style="--c:#5a31bd">
+        <img src="/img/brawl.webp" alt="" loading="lazy" />
+        <h3>Last Toy Standing</h3>
+        <p>Stay on the table for a minute.</p>
+      </article>
+      <article style="--c:#0d6d65">
+        <img src="/img/rally.webp" alt="" loading="lazy" />
+        <h3>Push the Bomb</h3>
+        <p>Get the big bomb to the other fort.</p>
+      </article>
+      <article style="--c:#b32367">
+        <img src="/img/raid.webp" alt="" loading="lazy" />
+        <h3>Catch the Runaways</h3>
+        <p>Clear five waves together.</p>
+      </article>
+    </div>
+  </section>
+  <section class="play toys">
+    <ul class="cast">
+      {toys.map((toy) => (
+        <li style={`--c:${toy.color}`}>
+          <img src={`/img/${toy.id}.webp`} alt="" loading="lazy" />
+          <b>{toy.name}</b>
+          {toy.kind}
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="stack">
+    <h2>Not out yet.</h2>
+    <p class="big">Blastwick is in the workshop, for iPhone and Android. The store links will be here on the day it is released.</p>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/films';
+</script>
+
+<style>
+  .open-up {
+    position: relative;
+    height: 100svh;
+    min-height: 520px;
+    max-height: 1200px;
+    overflow: clip;
+  }
+  .open-up video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sign {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 0.45em;
+    font-weight: 750;
+    line-height: 1;
+    font-size: 20px;
+  }
+  .sign :global(svg) {
+    height: 1.75em;
+    margin-bottom: -0.45em;
+  }
+  /* the game's own page wears the game's colours */
+  .play {
+    background: var(--game);
+    color: #fff3dc;
+  }
+  .play h2,
+  .play h3 {
+    font-family: var(--font-game);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .play p {
+    color: #dfe1f7;
+  }
+  .modes {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 16px;
+    margin-top: clamp(28px, 4vw, 56px);
+  }
+  .modes article {
+    border-radius: 22px;
+    background: var(--c);
+    padding: clamp(20px, 2.4vw, 36px);
+    display: grid;
+    align-content: end;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .modes article:first-child {
+    grid-row: span 2;
+  }
+  .modes img {
+    scale: 1.18;
+    width: 100%;
+    max-height: min(52vw, 520px);
+    object-fit: contain;
+    display: block;
+  }
+  .modes article:not(:first-child) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: 0 20px;
+  }
+  .modes article:not(:first-child) img {
+    grid-row: span 2;
+  }
+  .modes article:not(:first-child) h3 {
+    align-self: end;
+  }
+  .modes article:not(:first-child) p {
+    align-self: start;
+  }
+  .modes p {
+    color: #fff;
+  }
+  .cast {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+  .cast li {
+    background: var(--c);
+    color: #fff;
+    border-radius: 22px;
+    padding: 0 10px 20px;
+    text-align: center;
+    line-height: 1.3;
+    font-size: 16px;
+  }
+  .cast b {
+    display: block;
+    font: 400 27px/1.2 var(--font-game);
+  }
+  .cast img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: contain;
+    padding: 18px 0 10px;
+  }
+  @media (max-width: 860px) {
+    .modes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .modes article:first-child {
+      grid-row: auto;
+    }
+    .cast {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .modes article:not(:first-child) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 420px) {
+    .cast {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .toys {
+    padding-top: 0;
+  }
+</style>

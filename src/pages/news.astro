@@ -1,0 +1,39 @@
+---
+import { posts } from '../data/posts';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="News from Rondolay" description="What is new at Rondolay and in Blastwick.">
+  <section class="posts">
+    <h1>News</h1>
+    {posts.map((post) => (
+      <article>
+        <h2>{post.title}</h2>
+        <p>{post.text}</p>
+      </article>
+    ))}
+  </section>
+</Layout>
+
+<style>
+  .posts {
+    display: grid;
+    gap: 48px;
+  }
+  .posts article {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 10px 60px;
+  }
+  .posts h2 {
+    font-size: clamp(26px, 2.9vw, 44px);
+  }
+  .posts p {
+    color: var(--soft);
+  }
+  @media (max-width: 860px) {
+    .posts article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,328 @@
+---
+// The first screen: the bird sings the game, and its notes open while the page is scrolled.
+import { songCss } from '../data/song';
+---
+
+<style is:inline set:html={songCss}></style>
+<section class="song">
+  <div class="stage" data-film>
+    <div class="lead">
+      <h1>
+        Games you can teach
+        <br />a friend in one sentence.
+      </h1>
+      <div class="row">
+        <a class="b" href="/blastwick/">
+          See Blastwick
+        </a>
+        <p class="big">Our first is a brawl between wind-up toys.</p>
+      </div>
+    </div>
+    <button class="bird" aria-label="Sing: show another match">
+      <svg viewBox="0 34 61 112" aria-hidden="true">
+        <path
+          class="shut"
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M0 146V66A26 26 0 0 1 26 40C33 40 38 42 42 45L59.2 39.2L55 49.4L59.2 53.6L42 62C32 62 20 66 20 80V146ZM23 53a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z"
+        />
+        <path
+          class="open"
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M0 146V66A26 26 0 0 1 26 40C33 40 38 42 42 45L58 34L51 51L58 58L42 62C32 62 20 66 20 80V146ZM23 53a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z"
+        />
+      </svg>
+    </button>
+    <div class="win">
+      <video
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="/img/song.webp"
+        src="/img/song.mp4"
+        aria-label="Real Blastwick matches from up close: toys toss bombs on a workbench, in a bathtub, between trains, in a factory and on a bookshelf"
+      ></video>
+    </div>
+    <div class="game">
+      <h2 class="gt">BLASTWICK</h2>
+      <div class="say">
+        <p>
+          Knock your friends
+          <br />
+          off the workbench.
+        </p>
+      </div>
+    </div>
+    <button class="hold">Pause</button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/films';
+  // the bird sings whenever the film changes to another world, and a click takes it to the next one
+  const film = document.querySelector<HTMLVideoElement>('.win video')!;
+  const stage = document.querySelector<HTMLElement>('.stage')!;
+  const cuts = [0, 3, 6, 9, 12, 15]; // seconds at which song.mp4 changes to another world, and its end
+  const worlds = cuts.length - 1;
+  let world = -1;
+  const away = () => scrollY > innerHeight * 0.1;
+  addEventListener(
+    'scroll',
+    () => {
+      if (away()) stage.classList.remove('sings');
+    },
+    { passive: true },
+  ); // the notes open now
+  const look: VideoFrameRequestCallback = (_, { mediaTime }) => {
+    const now = cuts.findLastIndex((cut) => mediaTime >= cut - 0.13) % worlds;
+    if (now !== world) {
+      world = now;
+      stage.classList.remove('sings');
+      if (!away()) {
+        stage.offsetWidth; // without this the browser would not start the animation again
+        stage.classList.add('sings');
+      }
+    }
+    film.requestVideoFrameCallback(look);
+  };
+  film.requestVideoFrameCallback?.(look);
+  stage.querySelector<HTMLElement>('.win')!.onanimationend = (e) => {
+    if (e.animationName.startsWith('sing')) stage.classList.remove('sings');
+  };
+  stage.querySelector<HTMLElement>('.bird')!.onclick = () => {
+    film.currentTime = Math.max(0, cuts[(world + 1) % worlds] - 0.12);
+  };
+</script>
+
+<style>
+  /* first screen: the bird sings the game. Its notes are windows into a real match, and they open while the page is scrolled */
+  .song {
+    position: relative;
+    margin-top: calc(-1 * var(--h));
+    padding: 0;
+    height: 200svh;
+  }
+  .stage {
+    --sing: sing-wide;
+    --k: min(0.68cqh, 0.446cqw);
+    --bx: calc(3.6cqw + 65 * var(--k));
+    --by: calc(100cqh - 97 * var(--k));
+    --w: calc(100cqw - var(--bx));
+    --t: min(var(--w), 112cqh);
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+    container-type: size;
+  }
+  .lead {
+    position: absolute;
+    left: 37.5cqw;
+    bottom: clamp(34px, 6cqh, 64px);
+    display: grid;
+    justify-items: start;
+    gap: clamp(18px, 3.4cqh, 34px);
+  }
+  .lead h1 {
+    font-size: min(5.15cqw, 10.6cqh, 108px);
+    text-wrap: nowrap;
+  }
+  .lead .row {
+    display: flex;
+    align-items: center;
+    gap: 20px 34px;
+  }
+  .bird {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    position: absolute;
+    left: 3.6cqw;
+    bottom: 0;
+    width: calc(61 * var(--k));
+    height: calc(112 * var(--k));
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bird svg {
+    width: 100%;
+    height: 100%;
+    transform-origin: 20% 100%;
+  }
+  .bird .shut {
+    opacity: 0;
+  }
+  .bird:active svg {
+    transform: scale(0.97, 1.03);
+  }
+  .win {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .win video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(7%, -13%) scale(0.8);
+    transform-origin: 100% 0;
+  }
+  .sings .win {
+    animation: var(--sing) 0.95s;
+  }
+  .sings .open {
+    animation: open-beak 0.95s step-end;
+  }
+  .sings .shut {
+    animation: shut-beak 0.95s step-end;
+  }
+  @keyframes open-beak {
+    0%,
+    17%,
+    38%,
+    58% {
+      opacity: 1;
+    }
+    10%,
+    34%,
+    54% {
+      opacity: 0;
+    }
+  }
+  @keyframes shut-beak {
+    0%,
+    17%,
+    38%,
+    58% {
+      opacity: 0;
+    }
+    10%,
+    34%,
+    54% {
+      opacity: 1;
+    }
+  }
+  .game {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 100%;
+    overflow: clip;
+    background: url(/img/song.webp) 50% / cover;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .song {
+        height: 270svh;
+        view-timeline: --song;
+      }
+      .stage {
+        position: sticky;
+        top: 0;
+        height: 100lvh;
+        overflow: clip;
+      }
+      .stage .hold {
+        bottom: calc(100lvh - 100svh);
+      }
+      .game {
+        top: 0;
+        background: none;
+        pointer-events: none;
+      }
+      .game a {
+        pointer-events: auto;
+      }
+      .win {
+        animation: open linear both;
+        animation-timeline: --song;
+        animation-range: contain 0% contain 52%;
+      }
+      .sings .win {
+        animation:
+          open linear both,
+          var(--sing) 0.95s;
+        animation-timeline: --song, auto;
+        animation-range:
+          contain 0% contain 52%,
+          normal;
+      }
+      .win video {
+        animation: centre linear both;
+        animation-timeline: --song;
+        animation-range: contain 0% contain 15%;
+      }
+      @keyframes centre {
+        to {
+          transform: none;
+        }
+      }
+      .song .gt {
+        animation: drop linear both;
+        animation-timeline: --song;
+        animation-range: contain 34% contain 60%;
+      }
+      @keyframes drop {
+        from {
+          transform: translateY(-60svh) rotate(-14deg);
+        }
+        70% {
+          transform: translateY(5svh) rotate(3deg);
+        }
+      }
+      .song .say {
+        animation: in linear both;
+        animation-timeline: --song;
+        animation-range: contain 52% contain 70%;
+      }
+      @keyframes in {
+        from {
+          transform: translateX(-101%);
+        }
+      }
+    }
+  }
+  /* upright screens: the bird stands on the headline */
+  @media (max-width: 860px), (max-aspect-ratio: 1/1) {
+    .stage {
+      --sing: sing-upright;
+      --k: min(0.2cqh, 0.38cqw);
+      --bx: calc(var(--pad) + 65 * var(--k));
+      --by: calc(47cqh - 97 * var(--k));
+      --t: 37cqh;
+    }
+    .lead {
+      left: var(--pad);
+      right: var(--pad);
+      top: 49cqh;
+      bottom: auto;
+      gap: 18px;
+    }
+    .lead h1 {
+      font-size: min(10.9cqw, 7cqh, 84px);
+      text-wrap: balance;
+    }
+    .bird {
+      left: var(--pad);
+      bottom: 53cqh;
+    }
+    .win video {
+      position: absolute;
+      left: 50%;
+      width: max(100cqw, 178cqh);
+      margin-left: calc(max(100cqw, 178cqh) / -2);
+      transform: translate(26cqw, -23cqh) scale(0.62);
+      transform-origin: 50% 50%;
+    }
+  }
+  @media (max-width: 600px) {
+    .lead .row {
+      display: grid;
+      justify-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="The studio: Rondolay" description="One tune, many games: what every game by Rondolay has in common.">
+  <section class="rule">
+    <h1>One tune, many games.</h1>
+    <p class="big">
+      The name comes from roundelay, a song that keeps coming back to its refrain. Our refrain is the one-sentence rule. Everything around
+      it may change from game to game.
+    </p>
+  </section>
+  <section class="deep">
+    <dl>
+      <div>
+        <dt>Welcome first</dt>
+        <dd>Nobody should feel stupid in the first minute.</dd>
+      </div>
+      <div>
+        <dt>Fair</dt>
+        <dd>Money never buys strength.</dd>
+      </div>
+      <div>
+        <dt>Craft you can feel</dt>
+        <dd>Movement, sound and touch matter more than the number of features.</dd>
+      </div>
+      <div>
+        <dt>A new idea each time</dt>
+        <dd>A game must ask for something the last one did not.</dd>
+      </div>
+    </dl>
+  </section>
+  <section class="stack">
+    <h2>Jobs</h2>
+    <p class="big">
+      <a href="/jobs/">Jobs at the studio</a>
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .rule {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(32px, 7vw, 120px);
+    align-items: end;
+  }
+  .rule .big {
+    color: var(--soft);
+  }
+  dl {
+    display: grid;
+    gap: 36px;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 8px 60px;
+  }
+  dt {
+    font-weight: 850;
+    font-size: clamp(26px, 2.9vw, 44px);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  dd {
+    color: var(--soft);
+  }
+  @media (max-width: 860px) {
+    .rule,
+    dl div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

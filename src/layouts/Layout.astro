@@ -1,0 +1,82 @@
+---
+import { Font } from 'astro:assets';
+import Logo from '../assets/logo.svg';
+import Tile from '../assets/tile.svg';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Rondolay is an independent game studio. Our first game, Blastwick, is a brawl between wind-up toys.' } =
+  Astro.props;
+const path = Astro.url.pathname;
+const share = new URL('/share.jpg', Astro.site);
+const main = [
+  ['/blastwick/', 'Blastwick'],
+  ['/news/', 'News'],
+  ['/studio/', 'Studio'],
+];
+const current = (href: string) => (href === path ? 'page' : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#9E1235" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content="Rondolay" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+    <meta property="og:image" content={share} />
+    <meta property="og:image:alt" content="A white bird on burgundy sings, and its notes are windows into a Blastwick match." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-game" preload />
+  </head>
+  <body class:list={{ front: path === '/' }}>
+    <a class="skip" href="#main">
+      Skip to the content
+    </a>
+    <i id="top"></i>
+    <header>
+      <a class="home" href="/" aria-label="Rondolay, home">
+        <Logo aria-hidden="true" />
+        <Tile class="tile" aria-hidden="true" />
+      </a>
+      <nav aria-label="Main">
+        {main.map(([href, name]) => (
+          <a href={href} aria-current={current(href)}>
+            {name}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <Logo role="img" aria-label="Rondolay" />
+      <nav aria-label="More">
+        {[...main, ['/jobs/', 'Jobs']].map(([href, name]) => (
+          <a href={href} aria-current={current(href)}>
+            {name}
+          </a>
+        ))}
+      </nav>
+    </footer>
+    <script>
+      // as soon as the page moves, the logo and the menu stand on blocks of their own
+      new IntersectionObserver((seen) => document.body.classList.toggle('moved', !seen.at(-1)!.isIntersecting)).observe(
+        document.getElementById('top')!,
+      );
+    </script>
+  </body>
+</html>
