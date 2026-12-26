@@ -2,6 +2,7 @@
 import { Font } from 'astro:assets';
 import Logo from '../assets/logo.svg';
 import Tile from '../assets/tile.svg';
+import { to } from '../data/to';
 import '../styles/global.css';
 
 interface Props {
@@ -11,11 +12,11 @@ interface Props {
 const { title, description = 'Rondolay is an independent game studio. Our first game, Blastwick, is a brawl between wind-up toys.' } =
   Astro.props;
 const path = Astro.url.pathname;
-const share = new URL('/share.jpg', Astro.site);
+const share = new URL(to('share.jpg'), Astro.site);
 const main = [
-  ['/blastwick/', 'Blastwick'],
-  ['/news/', 'News'],
-  ['/studio/', 'Studio'],
+  [to('blastwick/'), 'Blastwick'],
+  [to('news/'), 'News'],
+  [to('studio/'), 'Studio'],
 ];
 const current = (href: string) => (href === path ? 'page' : undefined);
 ---
@@ -29,8 +30,8 @@ const current = (href: string) => (href === path ? 'page' : undefined);
     <meta name="description" content={description} />
     <meta name="theme-color" content="#9E1235" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={to('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={to('apple-touch-icon.png')} />
     <meta property="og:site_name" content="Rondolay" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -41,13 +42,13 @@ const current = (href: string) => (href === path ? 'page' : undefined);
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-game" preload />
   </head>
-  <body class:list={{ front: path === '/' }}>
+  <body class:list={{ front: path === to('') }}>
     <a class="skip" href="#main">
       Skip to the content
     </a>
     <i id="top"></i>
     <header>
-      <a class="home" href="/" aria-label="Rondolay, home">
+      <a class="home" href={to('')} aria-label="Rondolay, home">
         <Logo aria-hidden="true" />
         <Tile class="tile" aria-hidden="true" />
       </a>
@@ -65,7 +66,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
     <footer>
       <Logo role="img" aria-label="Rondolay" />
       <nav aria-label="More">
-        {[...main, ['/jobs/', 'Jobs']].map(([href, name]) => (
+        {[...main, [to('jobs/'), 'Jobs']].map(([href, name]) => (
           <a href={href} aria-current={current(href)}>
             {name}
           </a>

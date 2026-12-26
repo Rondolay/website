@@ -4,6 +4,7 @@ import PickToy from '../components/PickToy.astro';
 import Rules from '../components/Rules.astro';
 import Song from '../components/Song.astro';
 import { posts } from '../data/posts';
+import { to } from '../data/to';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -15,13 +16,13 @@ import Layout from '../layouts/Layout.astro';
     <h2>What is new</h2>
     <div class="tiles">
       <article class="dim">
-        <img class="world" src="/img/stage-mossa.webp" alt="" loading="lazy" />
-        <img class="who" src="/img/mossa.webp" alt="Mossa, a felt mushroom, in a felt forest at night" loading="lazy" />
+        <img class="world" src={to('img/stage-mossa.webp')} alt="" loading="lazy" />
+        <img class="who" src={to('img/mossa.webp')} alt="Mossa, a felt mushroom, in a felt forest at night" loading="lazy" />
         <h3>{posts[0].title}</h3>
         <p>{posts[0].text}</p>
       </article>
       <article class="dim">
-        <img class="world" src="/img/splash.webp" alt="" loading="lazy" />
+        <img class="world" src={to('img/splash.webp')} alt="" loading="lazy" />
         <h3>{posts[1].title}</h3>
         <p>{posts[1].text}</p>
       </article>
@@ -31,7 +32,7 @@ import Layout from '../layouts/Layout.astro';
         <p>When it is, you will read that sentence here.</p>
       </article>
     </div>
-    <a class="big" href="/news/">
+    <a class="big" href={to('news/')}>
       All news
     </a>
   </section>

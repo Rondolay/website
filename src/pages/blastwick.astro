@@ -1,5 +1,6 @@
 ---
 import Logo from '../assets/logo.svg';
+import { to } from '../data/to';
 import { toys } from '../data/toys';
 import Layout from '../layouts/Layout.astro';
 ---
@@ -14,8 +15,8 @@ import Layout from '../layouts/Layout.astro';
       loop
       playsinline
       preload="none"
-      poster="/img/match.webp"
-      src="/img/match.mp4"
+      poster={to('img/match.webp')}
+      src={to('img/match.mp4')}
       aria-label="A real Blastwick match: toys toss bombs on a workbench, in a bathtub, between trains, in a factory and on a bookshelf"
     ></video>
     <button class="hold">Pause</button>
@@ -37,17 +38,17 @@ import Layout from '../layouts/Layout.astro';
     <h2>Three ways to play</h2>
     <div class="modes">
       <article style="--c:#5a31bd">
-        <img src="/img/brawl.webp" alt="" loading="lazy" />
+        <img src={to('img/brawl.webp')} alt="" loading="lazy" />
         <h3>Last Toy Standing</h3>
         <p>Stay on the table for a minute.</p>
       </article>
       <article style="--c:#0d6d65">
-        <img src="/img/rally.webp" alt="" loading="lazy" />
+        <img src={to('img/rally.webp')} alt="" loading="lazy" />
         <h3>Push the Bomb</h3>
         <p>Get the big bomb to the other fort.</p>
       </article>
       <article style="--c:#b32367">
-        <img src="/img/raid.webp" alt="" loading="lazy" />
+        <img src={to('img/raid.webp')} alt="" loading="lazy" />
         <h3>Catch the Runaways</h3>
         <p>Clear five waves together.</p>
       </article>
@@ -57,7 +58,7 @@ import Layout from '../layouts/Layout.astro';
     <ul class="cast">
       {toys.map((toy) => (
         <li style={`--c:${toy.color}`}>
-          <img src={`/img/${toy.id}.webp`} alt="" loading="lazy" />
+          <img src={to(`img/${toy.id}.webp`)} alt="" loading="lazy" />
           <b>{toy.name}</b>
           {toy.kind}
         </li>

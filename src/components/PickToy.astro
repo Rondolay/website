@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/to';
 import { toys } from '../data/toys';
 const first = 'volta';
 ---
@@ -8,8 +9,8 @@ const first = 'volta';
   {toys.map((toy) => (
     <article id={`toy-${toy.id}`} style={`--c:${toy.color}`} hidden={toy.id !== first}>
       <div class="set">
-        <img class="world" src={`/img/stage-${toy.id}.webp`} alt="" />
-        <img class="who" src={`/img/${toy.id}.webp`} alt={`${toy.name}, ${toy.looks}`} />
+        <img class="world" src={to(`img/stage-${toy.id}.webp`)} alt="" />
+        <img class="who" src={to(`img/${toy.id}.webp`)} alt={`${toy.name}, ${toy.looks}`} />
       </div>
       <div class="tells">
         <h3>{toy.name}</h3>
@@ -30,7 +31,7 @@ const first = 'volta';
     {toys.map((toy) => (
       <label style={`--c:${toy.color}`}>
         <input type="radio" name="toy" value={toy.id} checked={toy.id === first} />
-        <span style={`background-image:url(/img/${toy.id}.webp)`}></span>
+        <span style={`background-image:url(${to(`img/${toy.id}.webp`)})`}></span>
         <b>{toy.name}</b>
       </label>
     ))}

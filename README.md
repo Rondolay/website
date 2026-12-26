@@ -1,11 +1,11 @@
 # Rondolay website
 
-The website of Rondolay, an independent game studio: https://rondolay.github.io
+The website of Rondolay, an independent game studio: https://rondolay.github.io/website/
 
 Built with [Astro](https://astro.build). It needs Node 22.23.4 or newer.
 
     npm install
-    npm run dev       # http://localhost:4321
+    npm run dev       # http://localhost:4321/website/
     npm run build     # writes dist/
     npm run preview   # shows dist/
 
@@ -13,6 +13,7 @@ Every push to `main` puts the site online with GitHub Pages (`.github/workflows/
 
 ## Where things are
 
+- `base` in `astro.config.mjs` must be the name of the repository, because GitHub serves the site there. Rename both together.
 - `src/pages/` has one file per page.
 - `src/data/posts.ts` holds the news, `src/data/toys.ts` the toys of Blastwick.
 - `src/components/Song.astro` is the first screen: the bird sings, and its notes are windows into real matches. Their shapes are in `src/data/song.ts`.

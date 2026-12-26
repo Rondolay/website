@@ -1,4 +1,5 @@
 ---
+import { to } from '../data/to';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -33,7 +34,7 @@ import Layout from '../layouts/Layout.astro';
   <section class="stack">
     <h2>Jobs</h2>
     <p class="big">
-      <a href="/jobs/">Jobs at the studio</a>
+      <a href={to('jobs/')}>Jobs at the studio</a>
     </p>
   </section>
 </Layout>

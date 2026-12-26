@@ -1,5 +1,6 @@
 ---
 // The first screen: the bird sings the game, and its notes open while the page is scrolled.
+import { to } from '../data/to';
 import { songCss } from '../data/song';
 ---
 
@@ -12,7 +13,7 @@ import { songCss } from '../data/song';
         <br />a friend in one sentence.
       </h1>
       <div class="row">
-        <a class="b" href="/blastwick/">
+        <a class="b" href={to('blastwick/')}>
           See Blastwick
         </a>
         <p class="big">Our first is a brawl between wind-up toys.</p>
@@ -40,8 +41,8 @@ import { songCss } from '../data/song';
         loop
         playsinline
         preload="auto"
-        poster="/img/song.webp"
-        src="/img/song.mp4"
+        poster={to('img/song.webp')}
+        src={to('img/song.mp4')}
         aria-label="Real Blastwick matches from up close: toys toss bombs on a workbench, in a bathtub, between trains, in a factory and on a bookshelf"
       ></video>
     </div>
